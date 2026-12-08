@@ -605,8 +605,8 @@
 
         .hero-layout {
             display: grid;
-            grid-template-columns: 1.3fr 0.7fr;
-            gap: 4rem;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 3rem;
             align-items: center;
             width: 100%;
         }
@@ -733,7 +733,7 @@
             to { opacity: 1; }
         }
 
-        /* Circular Profile Frame */
+        /* Original circular profile portrait */
         .hero-avatar-box {
             position: relative;
             display: flex;
@@ -745,45 +745,62 @@
             animation: fadeIn 1s ease-out 0.8s both;
         }
 
-        .avatar-scroll-ring {
+        .hero-avatar-box::before {
+            content: "";
             position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
+            width: 360px;
+            height: 360px;
+            border: 1px dashed rgba(255, 255, 255, 0.34);
             border-radius: 50%;
-            border: 1px dashed var(--text-muted);
-            opacity: 0.4;
-            pointer-events: none;
+            animation: hero-avatar-orbit 28s linear infinite;
         }
 
         .hero-avatar-frame {
             position: relative;
             width: 320px;
             height: 320px;
+            overflow: hidden;
             border-radius: 50%;
-            padding: 8px;
             background: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            box-shadow: var(--shadow-subtle);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
             z-index: 2;
-            transition: var(--transition-smooth);
+            transition: transform 450ms cubic-bezier(0.16, 1, 0.3, 1), border-color 300ms ease, box-shadow 450ms ease;
         }
 
         .hero-avatar-frame:hover {
-            transform: scale(1.03);
-            border-color: var(--border-hover);
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.58);
+            box-shadow: 0 32px 86px rgba(0, 0, 0, 0.48);
+        }
+
+        .hero-avatar-frame::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            border-radius: 50%;
+            pointer-events: none;
         }
 
         .hero-avatar-frame img {
-            width: 100%; height: 100%; 
-            object-fit: cover; 
-            border-radius: 50%; 
-            object-position: center 0%; 
-            filter: grayscale(15%);
-            transition: var(--transition-smooth);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 12%;
+            border-radius: 50%;
+            transition: filter 450ms ease, transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .hero-avatar-frame:hover img {
-            filter: grayscale(0%);
+            transform: scale(1.035);
+        }
+
+        @keyframes hero-avatar-orbit {
+            to { transform: rotate(360deg); }
         }
 
         /* ==========================================================================
@@ -1104,8 +1121,9 @@
                 grid-template-columns: 1fr;
             }
             .hero-name { font-size: 3.2rem; }
-            .hero-avatar-box { width: 280px; height: 280px; margin-top: 2rem; }
-            .hero-avatar-frame { width: 240px; height: 240px; }
+            .hero-avatar-box { width: min(380px, 100%); height: auto; aspect-ratio: 1; margin-top: 2rem; }
+            .hero-avatar-box::before { width: 95%; height: 95%; }
+            .hero-avatar-frame { width: 84%; height: 84%; }
             .editorial-about-card, .contact-arch-layout, .declaration-arch-box { padding: 2.5rem; }
             .nav-links {
                 display: none;
@@ -1126,6 +1144,89 @@
             }
             .hamburger { display: block; }
             .footer-bottom-arch { flex-direction: column; gap: 1.25rem; }
+        }
+
+        .editorial-about-card,
+        .skill-arch-box,
+        .featured-arch-project,
+        .project-arch-card,
+        .timeline-arch-box,
+        .cgpa-clean-card,
+        .cert-arch-card,
+        .lang-arch-card,
+        .contact-arch-layout,
+        .declaration-arch-box {
+            position: relative;
+            isolation: isolate;
+            transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1), border-color 250ms ease, box-shadow 350ms ease, background-color 250ms ease;
+        }
+
+        .editorial-about-card::before,
+        .skill-arch-box::before,
+        .featured-arch-project::before,
+        .project-arch-card::before,
+        .timeline-arch-box::before,
+        .cgpa-clean-card::before,
+        .cert-arch-card::before,
+        .lang-arch-card::before,
+        .contact-arch-layout::before,
+        .declaration-arch-box::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            border-radius: inherit;
+            background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.09) 48%, transparent 72%);
+            background-size: 250% 100%;
+            background-position: 100% 0;
+            opacity: 0;
+            transition: background-position 750ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease;
+            pointer-events: none;
+        }
+
+        .editorial-about-card:hover,
+        .skill-arch-box:hover,
+        .featured-arch-project:hover,
+        .project-arch-card:hover,
+        .timeline-arch-box:hover,
+        .cgpa-clean-card:hover,
+        .cert-arch-card:hover,
+        .lang-arch-card:hover,
+        .contact-arch-layout:hover,
+        .declaration-arch-box:hover {
+            transform: translateY(-5px);
+            border-color: rgba(186, 197, 255, 0.38);
+            background-color: var(--bg-card-hover);
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(186, 197, 255, 0.07), 0 0 28px rgba(116, 142, 255, 0.08);
+        }
+
+        .editorial-about-card:hover::before,
+        .skill-arch-box:hover::before,
+        .featured-arch-project:hover::before,
+        .project-arch-card:hover::before,
+        .timeline-arch-box:hover::before,
+        .cgpa-clean-card:hover::before,
+        .cert-arch-card:hover::before,
+        .lang-arch-card:hover::before,
+        .contact-arch-layout:hover::before,
+        .declaration-arch-box:hover::before {
+            background-position: 0 0;
+            opacity: 1;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .editorial-about-card,
+            .skill-arch-box,
+            .featured-arch-project,
+            .project-arch-card,
+            .timeline-arch-box,
+            .cgpa-clean-card,
+            .cert-arch-card,
+            .lang-arch-card,
+            .contact-arch-layout,
+            .declaration-arch-box {
+                transition: none;
+            }
         }
     </style>
 </head>
@@ -1243,7 +1344,6 @@
                     </div>
                 </div>
                 <div class="hero-avatar-box parallax-avatar">
-                    <div class="avatar-scroll-ring spin-ring"></div>
                     <div class="hero-avatar-frame">
                         <img src="vinith.jpg" alt="Vinithraj G" loading="eager">
                     </div>
@@ -1294,10 +1394,8 @@
                     <div class="skill-pills-row">
                         <span class="arch-pill">HTML5 / CSS3</span>
                         <span class="arch-pill">JavaScript</span>
-                        <span class="arch-pill">Flask</span>
                         <span class="arch-pill">Node.js</span>
                         <span class="arch-pill">Express.js</span>
-                        <span class="arch-pill">REST API</span>
                     </div>
                 </div>
                 <div class="skill-arch-box reveal-up delay-300">
@@ -1465,20 +1563,6 @@
             </div>
             <div class="internship-section-grid" style="display: grid; grid-template-columns: 1fr; gap: 2rem;">
                 <div class="timeline-arch-box reveal-up delay-100">
-                    <div>
-                        <span class="timeline-badge">May 2026 – Present</span>
-                        <h3>Software Engineering Trainee</h3>
-                        <div class="timeline-org-row"><i class="fa-solid fa-briefcase"></i> SLK Software</div>
-                        <ul class="internship-bullet-list">
-                            <li>Undergoing industry training in Java, SQL, Agile methodologies, and software engineering principles.</li>
-                            <li>Participating in coding exercises, debugging, and problem-solving activities.</li>
-                            <li>Gaining hands-on exposure to software development workflows, version control, and collaborative development practices.</li>
-                            <li>Strengthening core programming and database skills through practical assignments.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="timeline-arch-box reveal-up delay-200">
                     <div>
                         <span class="timeline-badge">Professional Training</span>
                         <h3>Software Testing Intern</h3>
